@@ -190,6 +190,7 @@ function inspectDom(s, wfForms) {
     bindings: [...s.querySelectorAll('[data-content-key]')].map(e => {
       const r=e.getBoundingClientRect(); let visible=r.width>0&&r.height>0;
       const reasons=[];
+      if(!(r.width>0&&r.height>0))reasons.push('尺寸为 0（元素未渲染）');
       if(typeof e.checkVisibility==='function'&&!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true}))reasons.push('浏览器判定不可见');
       // 关键文字不能借裁切/遮罩藏起来。图形可裁切，但绑定标签应放到未裁切的文字层。
       for(let p=e;p&&p!==s.parentElement;p=p.parentElement){

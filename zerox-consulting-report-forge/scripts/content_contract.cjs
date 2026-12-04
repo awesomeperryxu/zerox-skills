@@ -334,6 +334,7 @@ function bindingText(page, keyOrKeys) {
 
 function verifyBindings(page, facts) {
   const errors = [], seen = new Set();
+  let invisibleCount = 0;
   let map;
   try {
     map = bindings(page);
@@ -346,11 +347,17 @@ function verifyBindings(page, facts) {
     if (!isObject(fact)) { errors.push(at + ' 须为对象'); return; }
     try {
       const keys = bindingKeys(fact), expected = bindingText(page, keys);
-      if (fact.visible !== true) errors.push(at + ' 内容不可见：' + keys.join('/'));
+      if (fact.visible !== true) {
+        // 只说「不可见」时模型只能靠猜：把探针判定不可见的原因一并报出来（尺寸 0、隐藏祖先、裁切、透明、页面外）
+        const why = Array.isArray(fact.visibilityReasons) && fact.visibilityReasons.length ? '（' + fact.visibilityReasons.join('；') + '）' : '';
+        errors.push(at + ' 内容不可见：' + keys.join('/') + why);
+        invisibleCount++;
+      }
       if (typeof fact.text !== 'string' || norm(fact.text) !== norm(expected)) errors.push(at + ' 文本偏离内容真源：' + keys.join('/') + '；应为「' + expected + '」');
       if (fact.visible === true && typeof fact.text === 'string' && norm(fact.text) === norm(expected)) keys.forEach(key => seen.add(key));
     } catch (error) { errors.push(at + ' ' + error.message); }
   });
+  if (invisibleCount) errors.push('提示：SVG 里的文字绑定要用 b(p, key, \'text\') 生成 <text>（可放进 <g transform> 定位）；<tspan> 直接挂在 <g> 下不渲染、坐标落在页面可视区外也不可见。');
   for (const key of Object.keys(map)) if (!seen.has(key)) errors.push('missing：缺少真实可见且一致的内容绑定 ' + key);
   return errors;
 }

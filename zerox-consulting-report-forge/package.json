@@ -12,7 +12,7 @@
     "check:grid": "node scripts/check_layout_grid.cjs both",
     "test:render": "node scripts/test_report_regressions.cjs --browser && node scripts/test_layout_policy.cjs --browser && node scripts/test_waterfall_binding.cjs && node scripts/test_composition_render.cjs && node scripts/test_narrative_render.cjs && node scripts/test_form_contract.cjs --browser && node scripts/test_render_review.cjs",
     "test:upgrade-render": "node scripts/test_upgrade_render.cjs",
-    "test:analysis": "node scripts/test_analysis_contract.cjs && node scripts/test_analysis_review.cjs && node scripts/test_analysis_integration.cjs && node scripts/test_analysis_tools.cjs && node scripts/test_analysis_edges.cjs && node scripts/test_analysis_snapshot.cjs && node scripts/test_strict_analysis.cjs",
+    "test:analysis": "node scripts/test_numeric_narrative_contract.cjs && node scripts/test_compare_buy_lease.cjs && node scripts/test_analysis_contract.cjs && node scripts/test_analysis_review.cjs && node scripts/test_analysis_integration.cjs && node scripts/test_analysis_tools.cjs && node scripts/test_analysis_edges.cjs && node scripts/test_analysis_snapshot.cjs && node scripts/test_strict_analysis.cjs",
     "test:upgrade-r1": "node scripts/test_upgrade_status.cjs && node scripts/test_upgrade_candidates.cjs && node scripts/test_upgrade_baseline.cjs --browser",
     "test:upgrade-r2": "node scripts/test_strict_analysis.cjs && node scripts/test_analysis_snapshot.cjs && node scripts/test_reading_shadow.cjs && node scripts/test_strict_render.cjs",
     "test:upgrade-r3": "node scripts/test_reference_block.cjs && node scripts/test_reading_matrix.cjs && node scripts/test_report_lifecycle.cjs && REFERENCE_BLOCK_TEST=1 node scripts/test_strict_render.cjs",

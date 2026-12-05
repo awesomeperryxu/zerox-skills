@@ -55,6 +55,8 @@ description: >-
 
 分析与探索先读 [统一分析流程](references/analysis-workflow.md)，登记 brief、issues、workItems、gaps；按[方法路由](references/analysis-methods.md)选择解决问题的最少方法组合，核对其前提、口径与推论边界。产出须是可检验的关系，不只列框架名称。必要计算可复算，预测及情景不冒充历史事实，描述性比较不自动证明因果、生产率或盈利。
 
+租购比较若已给首付、逐月费用、决策期与假设残值，先把这些原始数值写进独立 JSON，运行 `node scripts/compare_buy_lease.cjs <输入.json>`，用输出的总支出、现金缺口、残值情景和保本残值建立指标；融资及提前退出费用未知时保留未知，不填零。严格分析稿的标题、论点和主张中，凡与已登记指标同量纲的数字必须引用 `{{metric:id}}`，编译门禁会拒绝手填金额或百分比。此工具只计算所列现金，不替代条款审查或采购批准。
+
 ## 3. 形成标题链与统一蓝图
 
 先把有条件的核心答案写在全局 claims，并以 `analysis.synthesis.answerClaimRefs` 引用；schema3 的 `governingThought` 由它派生。再按 [叙事方法](references/consulting-storyline.md) 形成“问题—证据—判断—边界”的推进。标题连读应有完整论证；每页 `proves` 对应画面能证明的关系。证据不够就缩小结论，不用强词弥补。

@@ -112,6 +112,7 @@ function validate(doc,{task,stage='research',baseDir,preview=false}={}){
   errors.push(...require('./analysis_artifacts.cjs').validate(doc));
   const sourcePlan={status:Object.keys(doc.sources||{}).length?'verified':'not_applicable',keys:Object.keys(doc.sources||{}),claims:doc.claims};
   if(claimsOf(doc).length){errors.push(...require('./deck_blueprint.cjs').claimErrors(sourcePlan,'claims',false));errors.push(...content.validate({schemaVersion:2,sources:doc.sources,slides:[{pageRole:'analysis',title:'全局计算验证',proves:'全局计算验证',sourcePlan}]}));}
+  if(strict&&stage!=='research')errors.push(...require('./numeric_narrative_contract.cjs').inspect(doc));
   if(errors.length)return [...new Set(errors)];
   const used=adopted(doc),usedSet=new Set(Object.values(used).flat());
   for(const g of list(a.gaps)){

@@ -357,6 +357,11 @@ function verifyBindings(page, facts) {
       if (fact.visible === true && typeof fact.text === 'string' && norm(fact.text) === norm(expected)) keys.forEach(key => seen.add(key));
     } catch (error) { errors.push(at + ' ' + error.message); }
   });
+  // 整页大面积不可见多半是「装不下」，不是某一处写错：逐键报错会让模型一直微调局部。
+  // 汇总一条容量结论，把拆页/移位这类结构性修法直接摆出来。
+  if (invisibleCount >= 2) {
+    errors.push('容量预检：本页声明 ' + Object.keys(map).length + ' 个绑定，实际可见 ' + seen.size + ' 个、' + invisibleCount + ' 个不可见——大面积同时失效通常不是措辞问题，而是版面装不下（窄栏、固定高度、overflow:hidden 裁切）。不要再缩字号硬塞：把 limitation 移到本页独立可见的页脚注记带，或把其中一组主张连同证据拆到新的一页后重新编译。');
+  }
   if (invisibleCount) errors.push('提示：SVG 里的文字绑定要用 b(p, key, \'text\') 生成 <text>（可放进 <g transform> 定位）；<tspan> 直接挂在 <g> 下不渲染、坐标落在页面可视区外也不可见。');
   for (const key of Object.keys(map)) if (!seen.has(key)) errors.push('missing：缺少真实可见且一致的内容绑定 ' + key);
   return errors;

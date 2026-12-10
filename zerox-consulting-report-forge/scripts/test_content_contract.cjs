@@ -138,6 +138,12 @@ function runTests() {
     const got = facts(page); got.push({...got[0]}); assert.deepEqual(contract.verifyBindings(page, got), []);
     got[got.length - 1].visible = false; assert.ok(contract.verifyBindings(page, got).some(e => /不可见/.test(e)));
   });
+  test('整页大面积不可见时给出容量预检汇总', () => {
+    const got = facts(page).map(f => ({...f, visible: false, visibilityReasons: ['祖先节点 overflow:hidden 裁切']}));
+    const errors = contract.verifyBindings(page, got);
+    assert.ok(errors.some(e => /容量预检/.test(e) && /声明 \d+ 个绑定/.test(e) && /拆到新的一页/.test(e)));
+    assert.ok(!contract.verifyBindings(page, facts(page)).some(e => /容量预检/.test(e)));
+  });
   test('来源可在同一叶节点合并', () => {
     const got = facts(page).filter(f => !f.key.startsWith('source:'));
     got.push({key: JSON.stringify(['source:S1', 'source:S2']), text: contract.bindingText(page, ['source:S1', 'source:S2']), visible: true});
